@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Path Consulting</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background: linear-gradient(180deg, #E6F0FF, #ffffff 50%);
+    }
+
+    header {
+        background: linear-gradient(90deg, #0056b3, #007bff);
+        padding: 22px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .logo {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-weight: bold;
+    }
+
+    .page {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+        display: flex;
+        gap: 30px;
+    }
+
+    .hero-img {
+        width: 100%;
+        height: 420px;
+        border-radius: 12px;
+        object-fit: cover;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .content-card {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        margin-top: 18px;
+    }
+
+    .image-row {
+        display: flex;
+        gap: 14px;
+        margin-top: 15px;
+    }
+
+    .image-row img {
+        width: 100%;
+        height: 150px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    /* SIDEBAR FORM (BIG & ATTRACTIVE) */
+    .sidebar {
+        width: 430px;
+        position: sticky;
+        top: 80px;
+    }
+
+    .panel {
+        background: white;
+        padding: 28px;
+        border-radius: 18px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .panel h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 13px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #cfd8dc;
+        font-size: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        background: linear-gradient(90deg, #0056b3, #007bff);
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .whatsapp-float {
+        position: fixed;
+        bottom: 90px;
+        right: 25px;
+        width: 60px;
+        height: 60px;
+        background: #25D366;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        cursor: pointer;
+        border: none;
+        font-size: 32px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">BP</div>
+    <h2>Bright Path Consulting</h2>
+</header>
+
+<div class="page">
+
+    <!-- LEFT CONTENT -->
+    <div class="main">
+        <img src="images/hero-banner.jpg" class="hero-img" alt="Campus Banner">
+
+        <section class="content-card">
+            <h3>About the College</h3>
+            <p>We help students select the best colleges with 100% guidance and admission support.</p>
+        </section>
+
+        <section class="content-card">
+            <h3>Campus Highlights</h3>
+
+            <div class="image-row">
+                <img src="images/Campus1.jpg" alt="Campus1">
+                <img src="images/Campus2.jpg" alt="Campus2">
+                <img src="images/Students.jpg" alt="Students">
+            </div>
+        </section>
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <aside class="sidebar">
+        <div class="panel">
+            <h3>Enquiry Form</h3>
+
+            <input id="fullName" type="text" placeholder="Full Name *">
+            <input id="age" type="number" placeholder="Age">
+            <input id="phone" type="tel" placeholder="+91 Phone Number *">
+            <input id="email" type="email" placeholder="Email ID *">
+
+            <select id="course">
+                <option value="MBA">MBA</option>
+                <option value="PGDM">PGDM</option>
+                <option value="BBA">BBA</option>
+            </select>
+
+            <button class="btn" id="submitBtn">Submit Enquiry</button>
+
+            <button id="whatsappBtn" style="background:none;border:none;margin-top:12px;font-weight:bold;color:#25D366;cursor:pointer;">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </button>
+        </div>
+    </aside>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<button class="whatsapp-float" id="floatWA">
+    <i class="fab fa-whatsapp"></i>
+</button>
+
+<script type="module">
+/* FIREBASE */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDprjFRyCKkFPijEcpiKJN52Z3cfFSHj7M",
+    authDomain: "bright-path-website-253ec.firebaseapp.com",
+    projectId: "bright-path-website-253ec",
+    storageBucket: "bright-path-website-253ec.appspot.com",
+    messagingSenderId: "163700292089",
+    appId: "1:163700292089:web:3af41ad33f1350d6fae528"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const admin = "9177651382";  // WhatsApp number
+
+document.getElementById("submitBtn").onclick = async () => {
+
+    const name  = document.getElementById("fullName").value.trim();
+    const age   = document.getElementById("age").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const course = document.getElementById("course").value;
+
+    if (!name || !phone || !email) {
+        alert("Name, Phone and Email are mandatory.");
+        return;
+    }
+
+    await addDoc(collection(db, "clients"), {
+        name, age, phone, email, course,
+        submittedAt: new Date().toISOString()
+    });
+
+    const msg = `New Enquiry:
+Name: ${name}
+Phone: ${phone}
+Course: ${course}`;
+
+    window.open(`https://api.whatsapp.com/send?phone=${admin}&text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+document.getElementById("floatWA").onclick = () => {
+    window.open(`https://api.whatsapp.com/send?phone=${admin}&text=Hi! I want more info.`, "_blank");
+};
+
+document.getElementById("whatsappBtn").onclick = () => {
+    window.open(`https://api.whatsapp.com/send?phone=${admin}&text=Hi! I want more info.`, "_blank");
+};
+</script>
+
+</body>
+</html>
